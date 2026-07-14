@@ -1,5 +1,6 @@
 # Secrets — never commit. Holds live OpenRouter and Telegram credentials.
 .env
+.env.example
 
 # Virtual environments (both spellings exist in this project).
 venv/
