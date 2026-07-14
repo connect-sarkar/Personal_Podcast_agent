@@ -1,0 +1,19 @@
+# Secrets — never commit. Holds live OpenRouter and Telegram credentials.
+.env
+
+# Virtual environments (both spellings exist in this project).
+venv/
+.venv/
+
+__pycache__/
+*.pyc
+
+# Generated episodes and run state.
+output/
+state/usage_log.jsonl
+state/covered_stories.json
+state/prefs.json
+state/*.log
+
+# Local agent settings, not project source.
+.claude/
