@@ -48,6 +48,7 @@ TTS_USD_PER_CHAR = {
 
 DEFAULT_PREFS = {
     "interests": [
+        "Wordlcup football",
         "Indian startups and funding",
         "Indian markets and economic policy",
         "Global AI and machine learning",
@@ -63,6 +64,9 @@ DEFAULT_PREFS = {
         "over coffee. Dry humour, short sentences, never announcer-like."
     ),
     "story_count": 4,
+    # 24-hour HH:MM in the machine's local time. schedule.py registers the daily
+    # Windows task at this time; it is the single source of truth for delivery time.
+    "delivery_time": "09:45",
     "verbose": True,
 }
 

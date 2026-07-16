@@ -1,11 +1,13 @@
 # 🎙 Your Personalised Podcast
 
 A CrewAI crew that reads the morning news the way you'd want it read: two hosts,
-real arguments, no filler. Runs at 09:45 IST, lands in Telegram as an MP3.
+real arguments, no filler. Runs daily at a time you choose, lands in Telegram as an MP3.
 
 Three LLM agents research → curate → script. Audio and delivery are plain Python.
 Everything runs on **one API key** and costs about **$0.03 an episode** (~$0.85/month,
 measured — not estimated).
+
+It also ships as a portable **Agent Skill** — see [Install as an Agent Skill](#install-as-an-agent-skill).
 
 ---
 
@@ -14,7 +16,7 @@ measured — not estimated).
 ### 1. Install
 
 ```bash
-cd e:\HUSTLE\CLAUDE\CREWAI\agent1
+cd Personal_Podcast_agent          # wherever you cloned it
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
@@ -52,15 +54,26 @@ python audio\deliver.py       # sends demo.mp3 to your phone
 ### 4. Run it
 
 ```bash
-python main.py            # full pipeline, delivers to Telegram
-streamlit run app.py      # UI: set your taste, run on demand, watch spend
+venv\Scripts\python main.py                     # full pipeline, delivers to Telegram
+venv\Scripts\python -m streamlit run app.py     # UI: set taste, run, watch spend
 ```
 
-### 5. Schedule it for 09:45 daily
+> **Launch through `venv\Scripts\python`, not a bare `streamlit` or `python`.**
+> A bare `streamlit` (or `python` when the venv isn't active) resolves to a global
+> install on a *different* Python — one that may be an older Streamlit and lacks
+> `crewai`. That mismatch is the cause of `No module named 'crewai'` and
+> `unexpected keyword argument` errors. The explicit `venv\Scripts\python` form
+> always uses the project's pinned Streamlit and dependencies.
+
+### 5. Schedule the daily run
 
 ```bash
-schtasks /create /tn "PodcastAgent" /tr "e:\HUSTLE\CLAUDE\CREWAI\agent1\run_daily.bat" /sc daily /st 09:45
+python schedule.py 09:45      # any 24-hour HH:MM, in your PC's local time
 ```
+
+This registers a Windows task (`PodcastAgent`) and saves the time as `delivery_time`
+in `state/prefs.json`. Change the time anytime by re-running it, picking a time in the
+Streamlit app, or — if you installed the skill — just asking ("deliver at 8am instead").
 
 Then open Task Scheduler → PodcastAgent → Settings → tick **"Run task as soon as
 possible after a scheduled start is missed"**, so a sleeping PC still gets you the
@@ -141,6 +154,41 @@ To watch a guardrail actually fire, set `MAX_COST_PER_RUN_USD=0.001` and run
 10. **Prices drift.** `PRICING` in `guardrails/budget.py` and `TTS_USD_PER_CHAR` in
     `config.py` are the ledger's cost model. OpenRouter is a marketplace; if the
     ledger stops matching your real bill, update them.
+
+---
+
+## Install as an Agent Skill
+
+This project doubles as a portable [Agent Skill](https://agentskills.io) — an open standard
+that works in **Claude Code, Codex CLI, Gemini CLI, GitHub Copilot, and Cursor**. Installing
+it lets you operate the podcast in plain language: *"run today's episode"*, *"make the hosts
+snarkier and add semiconductor policy"*, *"deliver at 8am instead"*, *"how much have I spent?"*
+
+The skill wraps the existing pipeline — it does **not** replace it. Your episodes still run
+unattended on the schedule and still cost ~$0.03 on DeepSeek; the skill just gives an agent a
+natural-language way to drive and troubleshoot it.
+
+### Install (Claude Code)
+
+The skill's folder name **must** be `personal-podcast` (it has to match the `name` in
+`SKILL.md`), so clone to an explicit target rather than the default folder name:
+
+```bash
+git clone https://github.com/connect-sarkar/Personal_Podcast_agent.git ~/.claude/skills/personal-podcast
+```
+
+Restart Claude Code (a brand-new skills directory needs a restart to be picked up), then type
+`/personal-podcast` or just ask for a podcast. Do the [setup](#how-to-run) inside that folder
+once — the skill reads the same `.env`, `venv`, and `state/prefs.json`.
+
+For a personal install shared across all your projects, that `~/.claude/skills/` path is
+correct. To ship it *with* a specific project instead, clone into that project's
+`.claude/skills/personal-podcast/`.
+
+### Other platforms
+
+The same folder is a valid skill for Codex CLI, Gemini CLI, Copilot, and Cursor — place it
+where each tool looks for skills (see each tool's docs). The `SKILL.md` format is identical.
 
 ---
 

@@ -1,5 +1,5 @@
 # ── CREW OVERVIEW ──────────────────────────────────────────────────────────────
-# Agent 1: Senior News Scout, India & Global Tech Desk
+# Agent 1: Senior News Scout, Wordlcup football"  & Global Tech Desk
 #          Model: deepseek-chat (V3)  | Tools: duckduckgo_news_search | Task: gather
 # Agent 2: Ruthless Morning-Show Editor
 #          Model: deepseek-r1         | Tools: none                   | Task: curate
@@ -52,7 +52,7 @@ def build_crew(prefs: dict, covered: list[str], guard: BudgetGuard) -> Crew:
 
     # ── Agents ────────────────────────────────────────────────────────────────
     scout = Agent(
-        role="Senior News Scout, India & Global Tech Desk",
+        role="Senior News Scout, World cup football,  Global Tech Desk",
         goal=(
             f"Surface 10-14 genuinely fresh news stories from the last 24 hours "
             f"that match this listener's interests: {interests}."

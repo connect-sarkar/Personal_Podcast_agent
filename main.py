@@ -1,6 +1,7 @@
 """Daily run: research -> curate -> script -> audio -> Telegram.
 
-This is what Windows Task Scheduler fires at 09:45 IST.
+This is what Windows Task Scheduler fires each day, at the time in
+state/prefs.json (`delivery_time`, set via schedule.py or the Streamlit app).
 
 Every exit path writes to the ledger and tells you on Telegram what happened.
 A silently missing podcast is worse than a failed one - you would not know
